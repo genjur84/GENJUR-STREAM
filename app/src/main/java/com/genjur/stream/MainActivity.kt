@@ -4466,7 +4466,9 @@ private fun InAppVideoPlayer(
     var videoAspectRatio by remember { mutableFloatStateOf(0f) }
     var playerAreaAspectRatio by remember { mutableFloatStateOf(0f) }
     val effectiveResizeMode = when (videoResizeMode) {
-        -1 -> AspectRatioFrameLayout.RESIZE_MODE_FIT
+        // Mode awal memenuhi seluruh bidang layar; crop tipis lebih baik
+        // daripada menyisakan bingkai hitam di keempat sisi.
+        -1 -> AspectRatioFrameLayout.RESIZE_MODE_ZOOM
         else -> videoResizeMode
     }
     val videoResizeLabel = when (videoResizeMode) {
