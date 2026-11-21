@@ -4460,18 +4460,13 @@ private fun InAppVideoPlayer(
             WindowCompat.setDecorFitsSystemWindows(activity.window, true)
         }
     }
-    // -1 = Otomatis: menyesuaikan rasio video dengan layar landscape.
+    // -1 = Otomatis: tampilkan seluruh frame dengan rasio asli, memenuhi lebar layar.
+    // FIT menjaga proporsi film dan memberi letterbox tipis bila rasio film berbeda dari layar.
     var videoResizeMode by remember { mutableIntStateOf(-1) }
     var videoAspectRatio by remember { mutableFloatStateOf(0f) }
     var playerAreaAspectRatio by remember { mutableFloatStateOf(0f) }
-    // Auto compares the actual video ratio with the available player area.
-    // If they are close, fill the screen; if they differ significantly,
-    // show the complete frame rather than cropping too much.
     val effectiveResizeMode = when (videoResizeMode) {
-        -1 -> if (videoAspectRatio > 0f && playerAreaAspectRatio > 0f &&
-            kotlin.math.abs(videoAspectRatio / playerAreaAspectRatio - 1f) > 0.12f
-        ) AspectRatioFrameLayout.RESIZE_MODE_FIT
-          else AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+        -1 -> AspectRatioFrameLayout.RESIZE_MODE_FIT
         else -> videoResizeMode
     }
     val videoResizeLabel = when (videoResizeMode) {
